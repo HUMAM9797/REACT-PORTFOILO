@@ -15,9 +15,8 @@ const Contact = () => {
     ];
 
     const socialLinks = [
-        { name: "GitHub", icon: "💻", url: "https://github.com" },
-        { name: "Figma", icon: "🎨", url: "https://figma.com" },
-        { name: "Discord", icon: "💬", url: "https://discord.com" },
+        { name: "GitHub", icon: "💻", url: "https://github.com/HUMAM9797" },
+        { name: "Email", icon: "📧", url: "mailto:humam.h.mohsin@gmail.com" },
     ];
 
     const currentYear = new Date().getFullYear();
@@ -39,9 +38,9 @@ const Contact = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
                         <div className="flex-1" data-aos="fade-right" data-aos-duration="800">
                             <p className="text-[#ABB2BF] text-base md:text-lg leading-relaxed">
-                                I'm interested in freelance opportunities. However,
-                                if you have other requests or questions, don't hesitate
-                                to contact me.
+                                Got a project, an idea, or a job opening? Or just want to say hi?
+                                My inbox is always open, and I'm happy to chat about freelance
+                                work, teamwork or anything web.
                             </p>
                         </div>
 
@@ -76,12 +75,12 @@ const Contact = () => {
                                 <h3 className="text-white font-bold text-base md:text-lg">
                                     Humam
                                     <span className="text-[#ABB2BF] font-normal block sm:inline sm:ml-2">
-                                        humam.h.mohsin.com
+                                        humam.h.mohsin@gmail.com
                                     </span>
                                 </h3>
                             </div>
                             <p className="text-[#f3f3f3] text-sm md:text-base lg:text-lg">
-                                Web designer and front-end developer
+                                Web developer · front-end &amp; back-end
                             </p>
                         </div>
 
@@ -108,7 +107,7 @@ const Contact = () => {
 
                     <div className="text-center">
                         <p className="text-[#ABB2BF] text-sm md:text-base">
-                            © Copyright {currentYear}.
+                            © {currentYear} Humam Haidar Mohsin.
                         </p>
                     </div>
                 </div>

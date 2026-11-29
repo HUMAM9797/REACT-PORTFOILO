@@ -1,9 +1,12 @@
 import React from "react";
 
 const About = () => {
-    const aboutText = "Hello, I'm Humam!";
-    const description =
-        "I'm a self-taught front-end developer based in Baghdad, Iraq. I can develop responsive websites from scratch and raise them into modern user-friendly web experiences. Transforming my creativity and knowledge into websites has been my passion for over a year. I have been helping various clients to establish their presence online. I always strive to learn about the newest technologies and frameworks.";
+    const aboutText = "Hey, I'm Humam!";
+    const paragraphs = [
+        "I'm a Computer Science graduate from the University of Baghdad (class of 2025). I started out with C#, .NET and SQL, and these days I spend most of my time building web apps with React and Next.js, while still enjoying the backend side: APIs, databases and the logic behind the screen.",
+        "I went through a six-month full-stack program at Iraqi Tech School, joined hackathons, courses and tech events, and learned the most by building real projects, like the ones above. I've also worked with .NET, PostgreSQL and Supabase.",
+        "Before graduating I worked in sales for two years. It taught me how to talk to people, stay calm under pressure and own what I do, and I bring all of that to every team I join. I also have a graphic design side, so I care about how things look, not just how they work.",
+    ];
 
     return (
         <section
@@ -24,23 +27,30 @@ const About = () => {
                             {aboutText}
                         </h3>
 
-                        <p className="text-base md:text-lg text-[#ABB2BF] mb-4 md:mb-6 font-black leading-relaxed">
-                            {description}
-                        </p>
+                        <div className="space-y-3 mb-4 md:mb-6">
+                            {paragraphs.map((text, i) => (
+                                <p key={i} className="text-base md:text-lg text-[#ABB2BF] font-black leading-relaxed">
+                                    {text}
+                                </p>
+                            ))}
+                        </div>
 
-                        <button
-                            className="px-4 md:px-5 py-1 text-base md:text-lg border border-[#ABB2BF] text-white hover:bg-[#C778DD]/20 transition-colors duration-300"
+                        <a
+                            href="https://github.com/HUMAM9797"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block px-4 md:px-5 py-1 text-base md:text-lg border border-[#ABB2BF] text-white hover:bg-[#C778DD]/20 transition-colors duration-300"
                         >
-                            Read more →
-                        </button>
+                            My GitHub →
+                        </a>
                     </div>
 
                     <div className="order-1 lg:order-2 flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="800">
-                        <div className="border border-[#ABB2BF] overflow-hidden">
+                        <div className="border border-[#ABB2BF] overflow-hidden self-start">
                             <img
-                                src="/images/Group 50.png"
-                                alt="Profile image"
-                                className="w-full h-auto"
+                                src="/images/me.webp"
+                                alt="Humam Haidar Mohsin"
+                                className="w-full max-w-sm h-auto"
                             />
                         </div>
                     </div>

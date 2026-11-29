@@ -3,29 +3,28 @@ import React from "react";
 const Skills = () => {
     const skillCategories = [
         {
-            category: "Languages",
-            icon: "🎨",
-            skills: ["TypeScript", "Lua", "Python", "JavaScript"],
+            category: "Frontend",
+            skills: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"],
+        },
+        {
+            category: "Backend",
+            skills: ["C#", ".NET", "ASP.NET Core", "REST APIs"],
         },
         {
             category: "Databases",
-            icon: "💾",
-            skills: ["SQLite", "PostgreSQL", "Mongo"],
+            skills: ["SQL", "PostgreSQL", "Supabase"],
         },
         {
             category: "Tools",
-            icon: "🛠️",
-            skills: ["VSCode", "Neovim", "Linux", "Figma", "XFCE", "Arch"],
+            skills: ["Git", "GitHub"],
         },
         {
-            category: "Other",
-            icon: "⚙️",
-            skills: ["HTML", "CSS", "EJS", "SCSS", "REST", "Jinja"],
+            category: "Beyond code",
+            skills: ["Graphic design", "Sales", "Communication", "Office (Word & Excel)"],
         },
         {
-            category: "Frameworks",
-            icon: "🔧",
-            skills: ["React", "Vue", "Disnake", "Discord.js", "Flask", "Express.js"],
+            category: "Languages",
+            skills: ["Arabic (native)", "English"],
         },
     ];
 
@@ -60,7 +59,7 @@ const Skills = () => {
                                     {category.category}
                                 </h3>
                             </div>
-                            <div className="flex flex-wrap gap-1 p-2 text">
+                            <div className="flex flex-wrap gap-x-3 gap-y-1 p-2">
                                 {category.skills.map((skill, idx) => (
                                     <span
                                         key={idx}
