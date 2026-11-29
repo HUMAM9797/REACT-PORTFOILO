@@ -15,7 +15,7 @@ const Navbar = () => {
 
     return (
         <nav className="fixed top-0 w-full bg-[#282C33] z-50">
-            <div  className="px-4 sm:px-6 md:px-12 lg:px-[171px]">
+            <div  className="px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px]">
                 <div className="flex items-center justify-between h-14">
                     <div
                         onClick={() => scrollToSection("home")}
