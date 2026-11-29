@@ -17,12 +17,19 @@ const Navbar = () => {
         <nav className="fixed top-0 w-full bg-[#282C33] z-50">
             <div  className="px-4 sm:px-6 md:px-12 lg:px-[171px]">
                 <div className="flex items-center justify-between h-14">
-                    <div 
+                    <div
                         onClick={() => scrollToSection("home")}
-                        className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-white truncate"
+                        className="flex items-center gap-2 md:gap-3 cursor-pointer min-w-0"
                         aria-label="Go to home"
                     >
-                        Humam Haidar Mohsin
+                        <img
+                            src="/images/me.webp"
+                            alt="Humam"
+                            className="w-8 h-8 md:w-9 md:h-9 rounded-full object-cover border border-[#C778DD] shrink-0"
+                        />
+                        <span className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-white truncate">
+                            Humam Haidar Mohsin
+                        </span>
                     </div>
 
                     <ul className="hidden md:flex items-center gap-4 lg:gap-8">

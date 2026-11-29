@@ -48,8 +48,8 @@ const About = () => {
                     <div className="order-1 lg:order-2 flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="800">
                         <div className="border border-[#ABB2BF] overflow-hidden self-start">
                             <img
-                                src="/images/me.webp"
-                                alt="Humam Haidar Mohsin"
+                                src="/images/Group 50.png"
+                                alt="Profile image"
                                 className="w-full max-w-sm h-auto"
                             />
                         </div>
