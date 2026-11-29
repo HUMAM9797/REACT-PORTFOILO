@@ -13,11 +13,19 @@ import { useEffect } from 'react';
 const App = () => {
 
   useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     AOS.init({
-      duration: 800,
+      duration: isMobile ? 550 : 750,
+      easing: "ease-out-cubic",
+      offset: isMobile ? 30 : 100,
       once: true,
-    })
-  })
+      disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+    // Recalculate positions once images have loaded
+    const refresh = () => AOS.refresh();
+    window.addEventListener("load", refresh);
+    return () => window.removeEventListener("load", refresh);
+  }, []);
   return (
     <main className="font-jetbrains-mono bg-[#282c33]">
       <Navbar />

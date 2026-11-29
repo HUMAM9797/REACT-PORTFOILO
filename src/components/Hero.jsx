@@ -14,7 +14,7 @@ const Hero = () => {
             className="lg:min-h-screen flex items-center bg-[#282C33] pt-24 pb-8 lg:py-0 lg:pt-16 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px]"
         >
             <div className="flex flex-col lg:flex-row items-center w-full gap-8 md:gap-12 lg:gap-12 xl:gap-28">
-                <div className="w-full lg:w-auto" data-aos="fade-right" data-aos-duration="800">
+                <div className="w-full lg:w-auto" data-aos="fade-right">
                     <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
                         Hi, I'm Humam 👋 I'm a
                     </h1>
@@ -34,7 +34,7 @@ const Hero = () => {
                     </button>
                 </div>
 
-                <div className="flex flex-col items-center w-full lg:w-auto max-w-[17rem] sm:max-w-xs lg:max-w-md" data-aos="fade-left" data-aos-duration="800">
+                <div className="flex flex-col items-center w-full lg:w-auto max-w-[17rem] sm:max-w-xs lg:max-w-md" data-aos="fade-left">
                     <img
                         src="/images/Group 47.png"
                         alt="Portfolio illustration"
