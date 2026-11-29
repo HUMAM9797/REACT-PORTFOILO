@@ -1,2 +1,41 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #282c33;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep section headings clear of the fixed navbar */
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+/* Lighter animations on phones: a short rise instead of side slides,
+   flips or zooms (no sideways overflow, less motion). */
+@media (max-width: 767px) {
+  [data-aos][data-aos][data-aos] {
+    transform: translate3d(0, 24px, 0);
+  }
+  [data-aos][data-aos][data-aos].aos-animate {
+    transform: none;
+  }
+}
+
+/* One column: no staggered delays */
+@media (max-width: 639px) {
+  [data-aos][data-aos][data-aos-delay] {
+    transition-delay: 0s !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

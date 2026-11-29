@@ -1,10 +1,30 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { projects } from "../data/projects";
 
 const ProjectModal = ({ project, onClose }) => {
     const [index, setIndex] = useState(0);
     const total = project.gallery.length;
     const current = project.gallery[index];
+    const touchStart = useRef(null);
+
+    const next = () => setIndex((i) => (i + 1) % total);
+    const prev = () => setIndex((i) => (i - 1 + total) % total);
+
+    const onTouchStart = (e) => {
+        const t = e.touches[0];
+        touchStart.current = { x: t.clientX, y: t.clientY };
+    };
+    const onTouchEnd = (e) => {
+        if (!touchStart.current || total < 2) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStart.current.x;
+        const dy = t.clientY - touchStart.current.y;
+        touchStart.current = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) next();
+            else prev();
+        }
+    };
 
     useEffect(() => {
         const onKey = (e) => {
@@ -23,17 +43,17 @@ const ProjectModal = ({ project, onClose }) => {
 
     return (
         <div
-            className="fixed inset-0 z-[100] bg-black/80 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-black/80 flex items-start sm:items-center justify-center p-0 sm:p-6 overflow-y-auto overscroll-contain"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
             aria-label={project.title}
         >
             <div
-                className="relative w-full max-w-5xl bg-[#282C33] border border-[#ABB2BF] my-auto"
+                className="relative w-full max-w-5xl bg-[#282C33] sm:border border-[#ABB2BF] min-h-full sm:min-h-0 sm:my-auto"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex items-center justify-between gap-4 px-4 md:px-6 py-3 border-b border-[#ABB2BF]">
+                <div className="sticky top-0 z-10 bg-[#282C33] flex items-center justify-between gap-4 px-4 md:px-6 py-2 sm:py-3 border-b border-[#ABB2BF]">
                     <h3 className="text-xl md:text-3xl text-white">
                         {project.title}
                     </h3>
@@ -41,7 +61,7 @@ const ProjectModal = ({ project, onClose }) => {
                         onClick={onClose}
                         autoFocus
                         aria-label="Close"
-                        className="text-[#ABB2BF] hover:text-white text-2xl leading-none px-2"
+                        className="text-[#ABB2BF] hover:text-white text-2xl leading-none w-11 h-11 -mr-2 flex items-center justify-center shrink-0"
                     >
                         ✕
                     </button>
@@ -50,26 +70,31 @@ const ProjectModal = ({ project, onClose }) => {
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-0">
                     {/* Gallery */}
                     <div className="lg:col-span-3 p-4 md:p-6 border-b lg:border-b-0 lg:border-r border-[#ABB2BF]">
-                        <div className="relative border border-[#ABB2BF] bg-black/30 flex items-center justify-center">
+                        <div
+                            className="relative border border-[#ABB2BF] bg-black/30 flex items-center justify-center touch-pan-y select-none"
+                            onTouchStart={onTouchStart}
+                            onTouchEnd={onTouchEnd}
+                        >
                             <img
                                 key={current.src}
                                 src={current.src}
                                 alt={current.caption}
-                                className="w-full max-h-[60vh] object-contain"
+                                draggable={false}
+                                className="w-full max-h-[55vh] sm:max-h-[60vh] object-contain"
                             />
                             {total > 1 && (
                                 <>
                                     <button
-                                        onClick={() => setIndex((index - 1 + total) % total)}
+                                        onClick={prev}
                                         aria-label="Previous image"
-                                        className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-[#282C33]/90 border border-[#ABB2BF] text-white hover:bg-[#C778DD]/30"
+                                        className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-9 sm:h-9 bg-[#282C33]/90 border border-[#ABB2BF] text-white hover:bg-[#C778DD]/30"
                                     >
                                         ←
                                     </button>
                                     <button
-                                        onClick={() => setIndex((index + 1) % total)}
+                                        onClick={next}
                                         aria-label="Next image"
-                                        className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-[#282C33]/90 border border-[#ABB2BF] text-white hover:bg-[#C778DD]/30"
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-9 sm:h-9 bg-[#282C33]/90 border border-[#ABB2BF] text-white hover:bg-[#C778DD]/30"
                                     >
                                         →
                                     </button>
@@ -79,15 +104,18 @@ const ProjectModal = ({ project, onClose }) => {
                         <p className="text-[#ABB2BF] text-sm md:text-base mt-2">
                             <span className="text-[#C778DD]">{index + 1}/{total}</span> · {current.caption}
                         </p>
+                        {total > 1 && (
+                            <p className="sm:hidden text-xs text-[#ABB2BF]/70 mt-1">Swipe the image to browse</p>
+                        )}
 
                         {total > 1 && (
-                            <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
+                            <div className="flex gap-2 mt-3 overflow-x-auto pb-1 snap-x">
                                 {project.gallery.map((img, i) => (
                                     <button
                                         key={img.src}
                                         onClick={() => setIndex(i)}
                                         aria-label={img.caption}
-                                        className={`shrink-0 w-20 h-14 border ${
+                                        className={`shrink-0 snap-start w-20 h-14 border ${
                                             i === index ? "border-[#C778DD]" : "border-[#ABB2BF]/40 opacity-70 hover:opacity-100"
                                         }`}
                                     >
@@ -135,7 +163,7 @@ const ProjectModal = ({ project, onClose }) => {
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="px-4 py-1 border border-[#C778DD] text-white hover:bg-[#C778DD]/20 transition"
+                                    className="px-4 py-2 sm:py-1 border border-[#C778DD] text-white hover:bg-[#C778DD]/20 transition"
                                 >
                                     {link.label} ↗
                                 </a>
@@ -157,7 +185,7 @@ const Projects = () => {
             className="py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px] bg-[#282C33]"
         >
             <div>
-                <div className="flex flex-col gap-2 mb-8 md:mb-12" data-aos="fade-up" data-aos-duration="800">
+                <div className="flex flex-col gap-2 mb-8 md:mb-12" data-aos="fade-up">
                     <div className="flex items-center gap-3 md:gap-6 w-full sm:w-auto">
                         <h2 className="text-2xl md:text-3xl lg:text-4xl text-[#C778DD] font-semibold whitespace-nowrap">
                             <span className="bg-white bg-clip-text text-transparent">projects</span>
@@ -175,7 +203,6 @@ const Projects = () => {
                             key={project.id}
                             className="border border-[#ABB2BF] bg-[#282C33] flex flex-col"
                             data-aos="zoom-in"
-                            data-aos-duration="800"
                             data-aos-delay={(i % 3) * 100}
                         >
                             <button
@@ -210,7 +237,7 @@ const Projects = () => {
                             <div className="p-3 md:p-4">
                                 <button
                                     onClick={() => setSelected(project)}
-                                    className="inline-block px-5 py-1 border border-[#C778DD] text-white text-lg hover:bg-[#C778DD]/20 transition"
+                                    className="inline-block px-5 py-2 sm:py-1 border border-[#C778DD] text-white text-lg hover:bg-[#C778DD]/20 active:bg-[#C778DD]/30 transition"
                                 >
                                     more →
                                 </button>
