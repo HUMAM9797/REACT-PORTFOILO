@@ -35,7 +35,6 @@ const ProjectModal = ({ project, onClose }) => {
             >
                 <div className="flex items-center justify-between gap-4 px-4 md:px-6 py-3 border-b border-[#ABB2BF]">
                     <h3 className="text-xl md:text-3xl text-white">
-                        <span className="text-[#C778DD]">#</span>
                         {project.title}
                     </h3>
                     <button
@@ -161,7 +160,7 @@ const Projects = () => {
                 <div className="flex flex-col gap-2 mb-8 md:mb-12" data-aos="fade-up" data-aos-duration="800">
                     <div className="flex items-center gap-3 md:gap-6 w-full sm:w-auto">
                         <h2 className="text-2xl md:text-3xl lg:text-4xl text-[#C778DD] font-semibold whitespace-nowrap">
-                            #<span className="bg-white bg-clip-text text-transparent">projects</span>
+                            <span className="bg-white bg-clip-text text-transparent">projects</span>
                         </h2>
                         <div className="h-0.5 bg-[#C778DD] grow sm:w-32 md:w-64 lg:w-[530px] my-3"></div>
                     </div>

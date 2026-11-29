@@ -30,7 +30,7 @@ const Contact = () => {
                 <div className="max-w-7xl mx-auto">
                     <div className="flex items-center gap-2 md:gap-4 mb-6 md:mb-8" data-aos="fade-up" data-aos-duration="800">
                         <h2 className="text-2xl md:text-3xl lg:text-4xl text-white whitespace-nowrap">
-                            <span className="text-[#c778dd]">#</span>contacts
+                            contacts
                         </h2>
                         <div className="h-0.5 bg-[#c778dd] grow max-w-xs"></div>
                     </div>

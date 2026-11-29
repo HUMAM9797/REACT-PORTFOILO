@@ -18,7 +18,7 @@ const About = () => {
                     <div className="order-2 lg:order-1" data-aos="fade-right" data-aos-duration="800">
                         <div className="flex items-center gap-2 md:gap-4 mb-4 md:mb-6 border border-[#ABB2BF] w-full">
                             <h2 className="text-2xl md:text-3xl lg:text-4xl text-[#C778DD] whitespace-nowrap">
-                                #<span className="text-white">about-me</span>
+                                <span className="text-white">about-me</span>
                             </h2>
                             <div className="h-0.5 bg-[#C778DD] grow max-w-sm"></div>
                         </div>

@@ -50,7 +50,6 @@ const Navbar = () => {
                                             : "text-[#C778DD]")
                                     }
                                 >
-                                    <span className="text-[#C778DD]">#</span>
                                     {section}
                                 </button>
                             </li>
@@ -107,7 +106,6 @@ const Navbar = () => {
                                                 : "text-[#C778DD]")
                                         }
                                     >
-                                        <span className="text-[#C778DD]">#</span>
                                         {section}
                                     </button>
                                 </li>
