@@ -22,10 +22,10 @@ const Contact = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="lg:min-h-screen flex flex-col">
             <section
                 id="contact"
-                className="grow py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-[171px]"
+                className="grow py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px]"
             >
                 <div className="max-w-7xl mx-auto">
                     <div className="flex items-center gap-2 md:gap-4 mb-6 md:mb-8" data-aos="fade-up" data-aos-duration="800">
@@ -66,7 +66,7 @@ const Contact = () => {
                 </div>
             </section>
 
-            <footer className="border-t border-[#ABB2BF] py-6 md:py-8 mt-auto px-4 sm:px-6 md:px-12 lg:px-[171px]">
+            <footer className="border-t border-[#ABB2BF] py-6 md:py-8 mt-auto px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px]">
                 <div className="max-w-7xl mx-auto">
                     <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-8 md:mb-12">
                         <div className="flex-1">

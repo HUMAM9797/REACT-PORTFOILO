@@ -31,7 +31,7 @@ const Skills = () => {
     return (
         <section
             id="skills"
-            className="py-12 md:py-16 lg:py-24 px-4 sm:px-6 md:px-12 lg:px-[171px] bg-[#282C33]"
+            className="py-12 md:py-16 lg:py-24 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px] bg-[#282C33]"
         >
             <div>
                 <div className="flex items-center gap-4 mb-12" data-aos="fade-right" data-aos-duration="800">
@@ -41,11 +41,11 @@ const Skills = () => {
                     <div className="h-0.5 bg-[#C778DD] w-24 sm:w-32 md:w-48 lg:w-[220px] my-5"></div>
                 </div>
 
-                <div className="absolute">
+                <div className="absolute hidden xl:block pointer-events-none">
                     <img src="/images/Group 36.png" alt="" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ml-auto max-w-xl items-start">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ml-auto max-w-xl lg:max-w-none xl:max-w-xl items-start">
                     {skillCategories.map((category, idx) => (
                         <div
                             key={category.category}

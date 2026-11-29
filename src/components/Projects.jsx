@@ -154,7 +154,7 @@ const Projects = () => {
     return (
         <section
             id="projects"
-            className="py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-[171px] bg-[#282C33]"
+            className="py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px] bg-[#282C33]"
         >
             <div>
                 <div className="flex flex-col gap-2 mb-8 md:mb-12" data-aos="fade-up" data-aos-duration="800">

@@ -11,12 +11,12 @@ const About = () => {
     return (
         <section
             id="about"
-            className="py-12 md:py-16 lg:py-20 bg-[#282C33] px-4 sm:px-6 md:px-12 lg:px-[171px]"
+            className="py-12 md:py-16 lg:py-20 bg-[#282C33] px-4 sm:px-6 md:px-12 lg:px-16 xl:px-[171px]"
         >
             <div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-20">
                     <div className="order-2 lg:order-1" data-aos="fade-right" data-aos-duration="800">
-                        <div className="flex items-center gap-2 md:gap-4 mb-4 md:mb-6 border border-[#ABB2BF] w-full">
+                        <div className="flex items-center gap-2 md:gap-4 mb-4 md:mb-6">
                             <h2 className="text-2xl md:text-3xl lg:text-4xl text-[#C778DD] whitespace-nowrap">
                                 <span className="text-white">about-me</span>
                             </h2>
@@ -50,7 +50,7 @@ const About = () => {
                             <img
                                 src="/images/Group 50.png"
                                 alt="Profile image"
-                                className="w-full max-w-sm h-auto"
+                                className="w-full max-w-[14rem] sm:max-w-xs lg:max-w-sm h-auto"
                             />
                         </div>
                     </div>
