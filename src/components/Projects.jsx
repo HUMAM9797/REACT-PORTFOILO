@@ -82,7 +82,7 @@ const Projects = () => {
                                     href={project.link}
                                     className="inline-block px-5 py-1 border border-[#C778DD] text-white text-lg hover:bg-[#C778DD]/20 transition"
                                 >
-                                    Live →
+                                    more →
                                 </a>
                             </div>
                         </div>
