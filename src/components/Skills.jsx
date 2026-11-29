@@ -36,7 +36,7 @@ const Skills = () => {
             <div>
                 <div className="flex items-center gap-4 mb-12" data-aos="fade-right" data-aos-duration="800">
                     <h2 className="text-4xl text-[#C778DD] whitespace-nowrap">
-                        #<span className="text-white">skills</span>
+                        <span className="text-white">skills</span>
                     </h2>
                     <div className="h-0.5 bg-[#C778DD] w-24 sm:w-32 md:w-48 lg:w-[220px] my-5"></div>
                 </div>
